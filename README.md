@@ -23,10 +23,6 @@ Measures how long a RAG application keeps serving a document after it has been d
 Most LLM tokenizers were trained mainly on English, so a sentence in Hindi, Tamil or Bengali can take several times as many tokens as the same sentence in English. Users pay for that in cost, latency and context window. tokenfair is a byte-level BPE tokenizer with a benchmark to measure this "tokenizer tax". It trains with incremental pair counts, and its pre-tokenizer understands Indic scripts, so it keeps syllables whole instead of splitting them at vowel signs.\
 `Python` `BPE` `tiktoken` `Hugging Face`
 
-**Learning and assessment platform** · *professional work under NDA*\
-A production platform that serves multiple institutions, covering courses, coding practice and proctored exams, with role-based access for each tenant. I work across the backend, the web frontend, the code-execution service and a cross-platform desktop exam client. The product, the client and the code are confidential.\
-`FastAPI` `Next.js` `PostgreSQL` `Electron` `AWS`
-
 ### Also
 
 - **[Architecture X-Ray](https://github.com/EricKart/Architecture-X-Ray):** describe or upload a system architecture, and six analysis engines show how it fails (reliability, scalability, security, cost, operations, AI). It can also generate a full architecture from a short brief. [Live on Azure Container Apps](https://architecture-x-ray.greendune-d957aeeb.centralindia.azurecontainerapps.io).
@@ -37,7 +33,7 @@ A production platform that serves multiple institutions, covering courses, codin
 
 ### Stack
 
-[![Stack](https://skillicons.dev/icons?i=python,ts,fastapi,nextjs,react,postgres,redis,docker,kubernetes,terraform,azure,aws,githubactions,pytorch,electron)](https://skillicons.dev)
+[![Stack](https://skillicons.dev/icons?i=python,ts,fastapi,nextjs,react,postgres,redis,docker,kubernetes,terraform,azure,aws,githubactions,pytorch)](https://skillicons.dev)
 
 **AI:** LLM applications, RAG, embeddings and vector search (pgvector), tokenization, evaluation, Microsoft Foundry
 
