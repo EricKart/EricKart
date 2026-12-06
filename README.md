@@ -23,9 +23,9 @@ Measures how long a RAG application keeps serving a document after it has been d
 Most LLM tokenizers were trained mainly on English, so a sentence in Hindi, Tamil or Bengali can take several times as many tokens as the same sentence in English. Users pay for that in cost, latency and context window. tokenfair is a byte-level BPE tokenizer with a benchmark to measure this "tokenizer tax". It trains with incremental pair counts, and its pre-tokenizer understands Indic scripts, so it keeps syllables whole instead of splitting them at vowel signs.\
 `Python` `BPE` `tiktoken` `Hugging Face`
 
-**CodersZ LMS** · *private, in production*\
-A multi-tenant learning platform for universities covering courses, coding practice, placement workflows and proctored exams. Access is scoped by role, from super admin through university admins, instructors and proctors down to students. The stack is a FastAPI backend and Next.js frontend on PostgreSQL, a separate Judge0 service for running code, and an Electron exam app released as [installers for Windows, macOS and Linux](https://github.com/CodersZ-dev2/lms-exam-releases). I'm the main contributor on a team of about fifteen.\
-`FastAPI` `Next.js` `PostgreSQL` `Electron` `Judge0` `AWS`
+**Learning and assessment platform** · *professional work under NDA*\
+A production platform that serves multiple institutions, covering courses, coding practice and proctored exams, with role-based access for each tenant. I work across the backend, the web frontend, the code-execution service and a cross-platform desktop exam client. The product, the client and the code are confidential.\
+`FastAPI` `Next.js` `PostgreSQL` `Electron` `AWS`
 
 ### Also
 
