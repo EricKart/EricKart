@@ -1,47 +1,44 @@
 # Aryan Tripathi
 
-Cloud architect and Microsoft Certified Trainer, based in Gurugram, India.
+**Engineer working on AI-native systems: how LLM applications are designed, where they fail, and what they cost to run.**
 
-I design and deploy systems on Azure, and I write open training material for Microsoft certification exams. Most of what I build is either a production system or something that teaches people how to build one.
+I started in full-stack and cloud engineering, and that is still the foundation: APIs, databases, infrastructure, and the system design that connects them. Now I work where those layers meet AI, on retrieval pipelines, caches, tokenizers and evaluation. I design applications with the model as part of the architecture from the start, not as a feature added later.
 
-[Website](https://www.arytripathi.com) · [Writing](https://aryantripathi.dev) · [LinkedIn](https://www.linkedin.com/in/ary-tripathi/) · [ORCID](https://orcid.org/0009-0007-8157-715X)
+Gurugram, India · Microsoft Certified Trainer
 
----
-
-## Selected work
-
-### [Architecture X-Ray](https://github.com/EricKart/Architecture-X-Ray)
-A tool for reasoning about system architectures. Load a design (as a description, a diagram image or a JSON graph) and six independent engines look for ways it fails: reliability, scalability, security, cost, operations and AI. You can take down a component to see the blast radius, trace a request hop by hop, and compare a fix against the original. A second mode generates a full architecture from a one-line brief, including decision records and a cost model.
-
-The analysis is deterministic and runs over a typed graph, so it needs no external services. It is deployed on Azure Container Apps and scales to zero when idle. CI/CD runs through GitHub Actions with OIDC federation and least-privilege roles, so the pipeline stores no long-lived secrets.
-
-`TypeScript` `Next.js` `React Flow` `Vitest` `Azure Container Apps` · [Live](https://architecture-x-ray.greendune-d957aeeb.centralindia.azurecontainerapps.io)
-
-### [AI-200 Prep](https://github.com/EricKart/ai-200-prep)
-A free course for the Azure AI Cloud Developer Associate exam: 28 lessons (one per module of the official course), 730 practice questions with hints and per-option explanations, 3 weighted mock exams, cheat sheets, and hands-on Azure labs for all 9 learning paths, each with a cost note and a clean-up step. Content changes go through documented quality gates and review.
-
-`Azure` `AKS` `Container Apps` `Cosmos DB` `PostgreSQL` `Redis` · [Course site](https://aryantripathi.dev/ai-200)
-
-### [AI-901 Study Kit](https://github.com/EricKart/AI901-Study-Kit) · [AI-901 FDP](https://github.com/EricKart/AI901_FDP) · [AZ-900 Study Kit](https://github.com/EricKart/AZ-900_RE)
-Teaching kits for faculty and students, written from public Microsoft Learn documentation. Each has study notes, slide decks, original diagrams, PDFs, and a timed quiz portal with a review mode that explains every option. The FDP kit was used to run a three-day AI-901 faculty development programme in July 2026, with runnable Python labs on Microsoft Foundry.
-
-`Microsoft Foundry` `Python` `JavaScript` · [Quiz portal](https://erickart.github.io/AI901-Study-Kit/)
-
-### [CampusConnect](https://github.com/EricKart/campusconnect)
-The capstone application for a DevOps and Cloud bootcamp. It is a college networking platform with a Next.js frontend, a FastAPI API, an RQ worker and Postgres. Students take it to production: they containerise it, provision AKS, ACR, private Postgres and Key Vault with Terraform, deploy it with a scan-gated CI/CD pipeline, and monitor it with Prometheus and Grafana.
-
-`FastAPI` `Next.js` `PostgreSQL` `Redis` `Terraform` `Kubernetes`
+[![Website](https://img.shields.io/badge/arytripathi.com-0d1117?style=flat-square&logo=googlechrome&logoColor=white)](https://www.arytripathi.com)
+[![Writing](https://img.shields.io/badge/writing-0d1117?style=flat-square&logo=substack&logoColor=white)](https://aryantripathi.dev)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0d1117?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ary-tripathi/)
+[![ORCID](https://img.shields.io/badge/ORCID-0d1117?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0009-0007-8157-715X)
 
 ---
 
-## Tools I use
+### Currently building
 
-- **Cloud and infrastructure:** Azure (Container Apps, AKS, ACR, Key Vault, Microsoft Foundry), Terraform, Docker, Kubernetes, GitHub Actions
-- **Backend:** Python, FastAPI, SQLAlchemy, Node.js, Express
-- **Frontend:** TypeScript, React, Next.js
-- **Data:** PostgreSQL, Redis, Cosmos DB, Azure SQL
-- **ML:** PyTorch, TensorFlow, scikit-learn
+**ragtomb** · *in progress, not yet public*\
+Measures how long a RAG application keeps serving a document after it has been deleted or a user's access has been revoked, and finds which layer is leaking it: the semantic cache, the vector index, a read replica, the sync worker, or session memory. It works as a black box against any HTTP endpoint. It ships with a deliberately leaky reference stack where each failure mode can be switched on or off.\
+`Python` `FastAPI` `Postgres + pgvector` `Redis` `Docker`
 
-## Certifications
+**tokenfair** · *in progress, not yet public*\
+Most LLM tokenizers were trained mainly on English, so a sentence in Hindi, Tamil or Bengali can take several times as many tokens as the same sentence in English. Users pay for that in cost, latency and context window. tokenfair is a byte-level BPE tokenizer with a benchmark to measure this "tokenizer tax". It trains with incremental pair counts, and its pre-tokenizer understands Indic scripts, so it keeps syllables whole instead of splitting them at vowel signs.\
+`Python` `BPE` `tiktoken` `Hugging Face`
 
-Microsoft Certified Trainer · Azure AI Fundamentals (AI-900) · Azure Data Fundamentals (DP-900)
+**CodersZ LMS** · *private, in production*\
+A multi-tenant learning platform for universities covering courses, coding practice, placement workflows and proctored exams. Access is scoped by role, from super admin through university admins, instructors and proctors down to students. The stack is a FastAPI backend and Next.js frontend on PostgreSQL, a separate Judge0 service for running code, and an Electron exam app released as [installers for Windows, macOS and Linux](https://github.com/CodersZ-dev2/lms-exam-releases). I'm the main contributor on a team of about fifteen.\
+`FastAPI` `Next.js` `PostgreSQL` `Electron` `Judge0` `AWS`
+
+### Also
+
+- **[Architecture X-Ray](https://github.com/EricKart/Architecture-X-Ray):** describe or upload a system architecture, and six analysis engines show how it fails (reliability, scalability, security, cost, operations, AI). It can also generate a full architecture from a short brief. [Live on Azure Container Apps](https://architecture-x-ray.greendune-d957aeeb.centralindia.azurecontainerapps.io).
+- **[AI-200 Prep](https://github.com/EricKart/ai-200-prep):** a free course for the Azure AI Cloud Developer exam, with 28 lessons, 730 practice questions, 3 mock exams and hands-on labs.
+- **[AI-901](https://github.com/EricKart/AI901-Study-Kit) and [AZ-900](https://github.com/EricKart/AZ-900_RE) study kits:** teaching material and timed quiz portals for faculty and students.
+
+---
+
+### Stack
+
+[![Stack](https://skillicons.dev/icons?i=python,ts,fastapi,nextjs,react,postgres,redis,docker,kubernetes,terraform,azure,aws,githubactions,pytorch,electron)](https://skillicons.dev)
+
+**AI:** LLM applications, RAG, embeddings and vector search (pgvector), tokenization, evaluation, Microsoft Foundry
+
+**Certifications:** Microsoft Certified Trainer · Azure AI Fundamentals (AI-900) · Azure Data Fundamentals (DP-900)
