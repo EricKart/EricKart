@@ -19,7 +19,7 @@ Gurugram, India
 |---|---|---|
 | **[multi-tenant-rag](https://github.com/EricKart/multi-tenant-rag)** | Can many companies share one AI document assistant without seeing each other's data? | Isolation enforced inside Postgres: 0 cross-company results in 144,730 checked. Answer quality is measured too, including where it is weak. |
 | **[ragtomb](https://github.com/EricKart/ragtomb)** | You deleted a document. How long does your AI app keep quoting it? | Measures the leak in seconds and names the layer behind it, from outside the app. Checked against a demo app whose faults are known. *In progress.* |
-| **[tokenfair](https://github.com/EricKart/tokenfair)** | Why does the same sentence cost more in Hindi than in English? | 4.8x more tokens on GPT-4's tokenizer. Cutting words correctly saves 38-47% on six Indian languages in a controlled test. *In progress.* |
+| **[tokenfair](https://github.com/EricKart/tokenfair)** | Why does the same sentence cost more in Hindi than in English? | 4.8x as many tokens on GPT-4's tokenizer. Cutting words correctly saves 38-47% on six Indian languages in a controlled test. *In progress.* |
 
 **Also:** [Architecture X-Ray](https://github.com/EricKart/Architecture-X-Ray) takes a system design and shows how it would fail, using six analysis engines for reliability, scale, security, cost, operations and AI.
 
